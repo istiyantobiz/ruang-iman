@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({super.key, this.onOpenReadings});
+
+  final VoidCallback? onOpenReadings;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +47,7 @@ class HomeScreen extends StatelessWidget {
             childAspectRatio: 1.02,
             children: [
               _Shortcut(icon: Icons.menu_book_rounded, label: 'Bacaan',
-                  onTap: () => _showInfo(context, 'Bacaan', 'Koleksi bacaan Kitab Suci dan Misa harian sedang dikembangkan.')),
+                  onTap: onOpenReadings ?? () => _showInfo(context, 'Bacaan', 'Koleksi bacaan Kitab Suci dan Misa harian sedang dikembangkan.')),
               _Shortcut(icon: Icons.favorite_rounded, label: 'Doa',
                   onTap: () => _showInfo(context, 'Doa', 'Kumpulan doa Katolik sedang dikembangkan.')),
               _Shortcut(icon: Icons.wb_sunny_rounded, label: 'Renungan',
