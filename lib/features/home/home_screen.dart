@@ -3,9 +3,10 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, this.onOpenReadings});
+  const HomeScreen({super.key, this.onOpenReadings, this.onOpenPrayers});
 
   final VoidCallback? onOpenReadings;
+  final VoidCallback? onOpenPrayers;
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +50,7 @@ class HomeScreen extends StatelessWidget {
               _Shortcut(icon: Icons.menu_book_rounded, label: 'Bacaan',
                   onTap: onOpenReadings ?? () => _showInfo(context, 'Bacaan', 'Koleksi bacaan Kitab Suci dan Misa harian sedang dikembangkan.')),
               _Shortcut(icon: Icons.favorite_rounded, label: 'Doa',
-                  onTap: () => _showInfo(context, 'Doa', 'Kumpulan doa Katolik sedang dikembangkan.')),
+                  onTap: onOpenPrayers ?? () => _showInfo(context, 'Doa', 'Kumpulan doa Katolik sedang dikembangkan.')),
               _Shortcut(icon: Icons.wb_sunny_rounded, label: 'Renungan',
                   onTap: () => _showInfo(context, 'Renungan', 'Renungan harian sedang dikembangkan.')),
               _Shortcut(icon: Icons.calendar_month_rounded, label: 'Liturgi',
@@ -78,7 +79,7 @@ class HomeScreen extends StatelessWidget {
           _SectionHeader(
             title: 'Doa pilihan',
             action: 'Jelajahi doa',
-            onTap: () => _showInfo(context, 'Kumpulan Doa', 'Koleksi doa akan dikembangkan pada tahap berikutnya.'),
+            onTap: onOpenPrayers ?? () => _showInfo(context, 'Kumpulan Doa', 'Koleksi doa akan dikembangkan pada tahap berikutnya.'),
           ),
           const SizedBox(height: 12),
           _FeatureCard(
