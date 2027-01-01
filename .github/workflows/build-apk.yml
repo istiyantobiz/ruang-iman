@@ -11,6 +11,10 @@ on:
       - 'android/**'
       - '.github/workflows/build-apk.yml'
 
+concurrency:
+  group: ruang-iman-android-build
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
