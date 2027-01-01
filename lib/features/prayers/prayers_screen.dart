@@ -168,9 +168,9 @@ class _PrayerSearchDelegate extends SearchDelegate<String> {
   @override String get searchFieldLabel => 'Cari doa';
   @override List<Widget>? buildActions(BuildContext context) => [IconButton(onPressed: () => query = '', icon: const Icon(Icons.clear))];
   @override Widget? buildLeading(BuildContext context) => IconButton(onPressed: () => close(context, ''), icon: const Icon(Icons.arrow_back));
-  @override Widget buildResults(BuildContext context) => _results();
-  @override Widget buildSuggestions(BuildContext context) => _results();
-  Widget _results() {
+  @override Widget buildResults(BuildContext context) => _results(context);
+  @override Widget buildSuggestions(BuildContext context) => _results(context);
+  Widget _results(BuildContext context) {
     final results = samplePrayers.where((p) => p.title.toLowerCase().contains(query.toLowerCase()) || p.category.toLowerCase().contains(query.toLowerCase()) || p.subtitle.toLowerCase().contains(query.toLowerCase())).toList();
     if (results.isEmpty) return const Center(child: Text('Doa tidak ditemukan.'));
     return ListView(children: results.map((p) => ListTile(title: Text(p.title), subtitle: Text(p.category), onTap: () => close(context, p.title))).toList());
