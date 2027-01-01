@@ -30,7 +30,10 @@ class _HomeShellState extends State<HomeShell> {
       body: IndexedStack(
         index: _index,
         children: [
-          HomeScreen(onOpenReadings: () => setState(() => _index = 1)),
+          HomeScreen(
+            onOpenReadings: () => setState(() => _index = 1),
+            onOpenPrayers: () => setState(() => _index = 2),
+          ),
           const ReadingsScreen(),
           const PrayersScreen(),
           const _ComingSoonScreen(
