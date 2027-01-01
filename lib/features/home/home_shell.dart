@@ -4,6 +4,7 @@ import '../../core/theme/app_colors.dart';
 import '../readings/readings_screen.dart';
 import '../prayers/prayers_screen.dart';
 import '../reflections/reflections_screen.dart';
+import '../discovery/discovery_screens.dart';
 import 'home_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -15,6 +16,9 @@ class HomeShell extends StatefulWidget {
 
 class _HomeShellState extends State<HomeShell> {
   int _index = 0;
+  Widget? _detailPage;
+
+  void _openDetail(Widget page) => setState(() => _detailPage = page);
 
   static const _titles = ['Beranda', 'Bacaan', 'Doa', 'Renungan', 'Saya'];
   static const _icons = [
@@ -28,13 +32,16 @@ class _HomeShellState extends State<HomeShell> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: IndexedStack(
+      body: _detailPage ?? IndexedStack(
         index: _index,
         children: [
           HomeScreen(
             onOpenReadings: () => setState(() => _index = 1),
             onOpenPrayers: () => setState(() => _index = 2),
             onOpenReflections: () => setState(() => _index = 3),
+            onOpenLiturgy: () => _openDetail(const LiturgicalCalendarScreen()),
+            onOpenSaints: () => _openDetail(const SaintsScreen()),
+            onOpenAudio: () => _openDetail(const AudioScreen()),
           ),
           const ReadingsScreen(),
           const PrayersScreen(),
@@ -48,7 +55,7 @@ class _HomeShellState extends State<HomeShell> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _index,
-        onDestinationSelected: (value) => setState(() => _index = value),
+        onDestinationSelected: (value) => setState(() { _detailPage = null; _index = value; }),
         backgroundColor: Theme.of(context).colorScheme.surface,
         indicatorColor: AppColors.burgundy.withValues(alpha: .12),
         destinations: List.generate(
