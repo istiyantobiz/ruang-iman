@@ -3,11 +3,14 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, this.onOpenReadings, this.onOpenPrayers, this.onOpenReflections});
+  const HomeScreen({super.key, this.onOpenReadings, this.onOpenPrayers, this.onOpenReflections, this.onOpenLiturgy, this.onOpenSaints, this.onOpenAudio});
 
   final VoidCallback? onOpenReadings;
   final VoidCallback? onOpenPrayers;
   final VoidCallback? onOpenReflections;
+  final VoidCallback? onOpenLiturgy;
+  final VoidCallback? onOpenSaints;
+  final VoidCallback? onOpenAudio;
 
   @override
   Widget build(BuildContext context) {
@@ -55,11 +58,11 @@ class HomeScreen extends StatelessWidget {
               _Shortcut(icon: Icons.wb_sunny_rounded, label: 'Renungan',
                   onTap: onOpenReflections ?? () => _showInfo(context, 'Renungan', 'Renungan harian sedang dikembangkan.')),
               _Shortcut(icon: Icons.calendar_month_rounded, label: 'Liturgi',
-                  onTap: () => _showInfo(context, 'Kalender Liturgi', 'Kalender liturgi akan menampilkan perayaan dan warna liturgi setiap hari.')),
+                  onTap: onOpenLiturgy ?? () => _showInfo(context, 'Kalender Liturgi', 'Kalender liturgi akan menampilkan perayaan dan warna liturgi setiap hari.')),
               _Shortcut(icon: Icons.person_pin_rounded, label: 'Santo-Santa',
-                  onTap: () => _showInfo(context, 'Santo-Santa', 'Kisah dan teladan para santo dan santa sedang disiapkan.')),
+                  onTap: onOpenSaints ?? () => _showInfo(context, 'Santo-Santa', 'Kisah dan teladan para santo dan santa sedang disiapkan.')),
               _Shortcut(icon: Icons.headphones_rounded, label: 'Audio',
-                  onTap: () => _showInfo(context, 'Audio', 'Fitur audio doa dan renungan akan dikembangkan.')),
+                  onTap: onOpenAudio ?? () => _showInfo(context, 'Audio', 'Fitur audio doa dan renungan akan dikembangkan.')),
             ],
           ),
           const SizedBox(height: 28),
