@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../readings/readings_screen.dart';
 import '../prayers/prayers_screen.dart';
+import '../reflections/reflections_screen.dart';
 import 'home_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -36,11 +37,7 @@ class _HomeShellState extends State<HomeShell> {
           ),
           const ReadingsScreen(),
           const PrayersScreen(),
-          const _ComingSoonScreen(
-            title: 'Renungan',
-            icon: Icons.wb_sunny_rounded,
-            description: 'Refleksi Sabda Tuhan dalam kehidupan sehari-hari.',
-          ),
+          const ReflectionsScreen(),
           const _ComingSoonScreen(
             title: 'Profil',
             icon: Icons.person_rounded,
