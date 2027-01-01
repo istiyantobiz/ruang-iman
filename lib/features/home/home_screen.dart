@@ -3,10 +3,11 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key, this.onOpenReadings, this.onOpenPrayers});
+  const HomeScreen({super.key, this.onOpenReadings, this.onOpenPrayers, this.onOpenReflections});
 
   final VoidCallback? onOpenReadings;
   final VoidCallback? onOpenPrayers;
+  final VoidCallback? onOpenReflections;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +53,7 @@ class HomeScreen extends StatelessWidget {
               _Shortcut(icon: Icons.favorite_rounded, label: 'Doa',
                   onTap: onOpenPrayers ?? () => _showInfo(context, 'Doa', 'Kumpulan doa Katolik sedang dikembangkan.')),
               _Shortcut(icon: Icons.wb_sunny_rounded, label: 'Renungan',
-                  onTap: () => _showInfo(context, 'Renungan', 'Renungan harian sedang dikembangkan.')),
+                  onTap: onOpenReflections ?? () => _showInfo(context, 'Renungan', 'Renungan harian sedang dikembangkan.')),
               _Shortcut(icon: Icons.calendar_month_rounded, label: 'Liturgi',
                   onTap: () => _showInfo(context, 'Kalender Liturgi', 'Kalender liturgi akan menampilkan perayaan dan warna liturgi setiap hari.')),
               _Shortcut(icon: Icons.person_pin_rounded, label: 'Santo-Santa',
@@ -65,7 +66,7 @@ class HomeScreen extends StatelessWidget {
           _SectionHeader(
             title: 'Renungan hari ini',
             action: 'Lihat semua',
-            onTap: () => _showInfo(context, 'Renungan', 'Daftar renungan akan tersedia pada tahap berikutnya.'),
+            onTap: onOpenReflections ?? () => _showInfo(context, 'Renungan', 'Daftar renungan akan tersedia pada tahap berikutnya.'),
           ),
           const SizedBox(height: 12),
           _FeatureCard(
