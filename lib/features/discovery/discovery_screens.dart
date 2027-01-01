@@ -55,7 +55,25 @@ class SaintsScreen extends StatelessWidget {
       const SizedBox(height: 8),
       const Text('Kisah hidup dan teladan yang menginspirasi perjalanan iman.'),
       const SizedBox(height: 18),
-      ...saintItems.map((saint) => Card(margin: const EdgeInsets.only(bottom: 10), child: ListTile(contentPadding: const EdgeInsets.all(14), leading: Container(width: 48, height: 48, decoration: BoxDecoration(color: AppColors.ivory, borderRadius: BorderRadius.circular(14)), child: const Icon(Icons.person_rounded, color: AppColors.burgundy, size: 29)), title: Text(saint.name), subtitle: Text(saint.feast + '\n' + saint.title), isThreeLine: true, trailing: const Icon(Icons.chevron_right_rounded), onTap: () => Navigator.push(context, MaterialPageRoute<void>(builder: (_) => SaintDetailScreen(saint: saint))))),
+      ...saintItems.map((saint) => Card(
+        margin: const EdgeInsets.only(bottom: 10),
+        child: ListTile(
+          contentPadding: const EdgeInsets.all(14),
+          leading: Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(color: AppColors.ivory, borderRadius: BorderRadius.circular(14)),
+            child: const Icon(Icons.person_rounded, color: AppColors.burgundy, size: 29),
+          ),
+          title: Text(saint.name),
+          subtitle: Text('${saint.feast}\\n${saint.title}'),
+          isThreeLine: true,
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () => Navigator.push(context, MaterialPageRoute<void>(
+            builder: (_) => SaintDetailScreen(saint: saint),
+          )),
+        ),
+      )),
       const SizedBox(height: 8),
       const Text('Data singkat ini merupakan materi pengenalan dan perlu ditinjau berdasarkan sumber Gereja yang tepercaya.', style: TextStyle(fontSize: 12)),
     ]),
