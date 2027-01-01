@@ -73,8 +73,8 @@ class HomeScreen extends StatelessWidget {
             icon: Icons.wb_twilight_rounded,
             title: 'Tuhan Hadir di Tengah Hidup Kita',
             subtitle: 'Yohanes 1:1–18 · 5 menit membaca',
-            onTap: () => _showInfo(context, 'Renungan hari ini',
-                'Konten ini masih berupa contoh tampilan. Renungan terverifikasi akan dimuat dari backend.'),
+            onTap: onOpenReflections ?? () => _showInfo(context, 'Renungan hari ini',
+                'Renungan terverifikasi akan dimuat dari backend.'),
           ),
           const SizedBox(height: 24),
           _SectionHeader(
