@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../readings/readings_screen.dart';
+import '../prayers/prayers_screen.dart';
 import 'home_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -31,11 +32,7 @@ class _HomeShellState extends State<HomeShell> {
         children: [
           HomeScreen(onOpenReadings: () => setState(() => _index = 1)),
           const ReadingsScreen(),
-          const _ComingSoonScreen(
-            title: 'Kumpulan Doa',
-            icon: Icons.favorite_rounded,
-            description: 'Temukan doa untuk menemani perjalanan iman.',
-          ),
+          const PrayersScreen(),
           const _ComingSoonScreen(
             title: 'Renungan',
             icon: Icons.wb_sunny_rounded,
