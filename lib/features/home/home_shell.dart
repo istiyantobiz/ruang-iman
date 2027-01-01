@@ -34,6 +34,7 @@ class _HomeShellState extends State<HomeShell> {
           HomeScreen(
             onOpenReadings: () => setState(() => _index = 1),
             onOpenPrayers: () => setState(() => _index = 2),
+            onOpenReflections: () => setState(() => _index = 3),
           ),
           const ReadingsScreen(),
           const PrayersScreen(),
