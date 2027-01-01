@@ -34,7 +34,7 @@ jobs:
           cache: true
 
       - name: Generate Android platform files
-        run: flutter create --platforms=android --org id.ruangiman .
+        run: flutter create --platforms=android --org id.ruangiman --project-name ruang_iman .
 
       - name: Install dependencies
         run: flutter pub get
