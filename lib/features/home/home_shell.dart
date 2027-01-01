@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../readings/readings_screen.dart';
 import 'home_screen.dart';
 
 class HomeShell extends StatefulWidget {
@@ -14,7 +15,13 @@ class _HomeShellState extends State<HomeShell> {
   int _index = 0;
 
   static const _titles = ['Beranda', 'Bacaan', 'Doa', 'Renungan', 'Saya'];
-  static const _icons = [Icons.home_rounded, Icons.menu_book_rounded, Icons.favorite_rounded, Icons.wb_sunny_rounded, Icons.person_rounded];
+  static const _icons = [
+    Icons.home_rounded,
+    Icons.menu_book_rounded,
+    Icons.favorite_rounded,
+    Icons.wb_sunny_rounded,
+    Icons.person_rounded,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -22,11 +29,23 @@ class _HomeShellState extends State<HomeShell> {
       body: IndexedStack(
         index: _index,
         children: [
-          const HomeScreen(),
-          const _ComingSoonScreen(title: 'Bacaan', icon: Icons.menu_book_rounded, description: 'Bacaan Kitab Suci dan Misa harian.'),
-          const _ComingSoonScreen(title: 'Kumpulan Doa', icon: Icons.favorite_rounded, description: 'Temukan doa untuk menemani perjalanan iman.'),
-          const _ComingSoonScreen(title: 'Renungan', icon: Icons.wb_sunny_rounded, description: 'Refleksi Sabda Tuhan dalam kehidupan sehari-hari.'),
-          const _ComingSoonScreen(title: 'Profil', icon: Icons.person_rounded, description: 'Pengaturan dan koleksi pribadi Anda.'),
+          HomeScreen(onOpenReadings: () => setState(() => _index = 1)),
+          const ReadingsScreen(),
+          const _ComingSoonScreen(
+            title: 'Kumpulan Doa',
+            icon: Icons.favorite_rounded,
+            description: 'Temukan doa untuk menemani perjalanan iman.',
+          ),
+          const _ComingSoonScreen(
+            title: 'Renungan',
+            icon: Icons.wb_sunny_rounded,
+            description: 'Refleksi Sabda Tuhan dalam kehidupan sehari-hari.',
+          ),
+          const _ComingSoonScreen(
+            title: 'Profil',
+            icon: Icons.person_rounded,
+            description: 'Pengaturan dan koleksi pribadi Anda.',
+          ),
         ],
       ),
       bottomNavigationBar: NavigationBar(
@@ -34,14 +53,24 @@ class _HomeShellState extends State<HomeShell> {
         onDestinationSelected: (value) => setState(() => _index = value),
         backgroundColor: Theme.of(context).colorScheme.surface,
         indicatorColor: AppColors.burgundy.withValues(alpha: .12),
-        destinations: List.generate(_titles.length, (i) => NavigationDestination(icon: Icon(_icons[i]), label: _titles[i])),
+        destinations: List.generate(
+          _titles.length,
+          (i) => NavigationDestination(
+            icon: Icon(_icons[i]),
+            label: _titles[i],
+          ),
+        ),
       ),
     );
   }
 }
 
 class _ComingSoonScreen extends StatelessWidget {
-  const _ComingSoonScreen({required this.title, required this.icon, required this.description});
+  const _ComingSoonScreen({
+    required this.title,
+    required this.icon,
+    required this.description,
+  });
   final String title;
   final IconData icon;
   final String description;
